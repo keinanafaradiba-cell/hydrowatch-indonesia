@@ -9,7 +9,7 @@ concurrency: {group: pages, cancel-in-progress: true}
 jobs:
   situs:
     runs-on: ubuntu-latest
-    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url || steps.d2.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,4 +22,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: {path: frontend}
       - id: d
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub kadang belum membaca berkas yang baru diunggah; tunggu lalu coba sekali lagi
+      - if: steps.d.outcome == 'failure'
+        run: sleep 60
+      - id: d2
+        if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v4
