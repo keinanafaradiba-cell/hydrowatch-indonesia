@@ -4,7 +4,7 @@ const W = { precipitation_sum: "rain", temperature_2m_mean: "temp", relative_hum
 const FLOOD = "https://flood-api.open-meteo.com/v1/flood", FC = "https://api.open-meteo.com/v1/forecast";
 async function get(u, q) {
   const r = await fetch(u + "?" + new URLSearchParams(q)), j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(/limit/i.test(j.reason || "") ? "Batas permintaan Open-Meteo tercapai. Tunggu satu menit, lalu coba lagi." : "Open-Meteo menolak permintaan: " + (j.reason || r.status));
+  if (!r.ok) throw new Error(/limit/i.test(j.reason || "") ? `Batas permintaan gratis Open-Meteo untuk jaringan internet Anda tercapai. Coba lagi ${/daily/i.test(j.reason) ? "besok" : /hourly/i.test(j.reason) ? "satu jam lagi" : "satu menit lagi"}, atau pakai jaringan lain.` : "Open-Meteo menolak permintaan: " + (j.reason || r.status));
   return j;
 }
 export const todayWIB = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
