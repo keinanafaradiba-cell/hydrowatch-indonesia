@@ -1,0 +1,23 @@
+feature,kept,closest,rho_closest,rho_discharge_next,rho_rain_next,reason
+q_z,True,,,0.9804107607879903,0.4536883924218719,"Debit sebelumnya (memori aliran), distandardisasi per sungai"
+rain,True,q_z,0.512934548664028,0.5702685051488081,0.6354435842082132,Masukan air harian dan intensitas hujan
+doy_sin,True,q_z,0.36122929351177535,0.35620819429226763,0.21036236515266987,Siklus musiman
+doy_cos,True,q_z,0.3417532642411862,0.34781978491946464,0.2809731868568045,Siklus musiman
+q_level,True,rain,0.1875453628818662,-0.0049175909872680515,0.18734004609192514,Ukuran sungai (rerata log debit): sungai besar merespons lebih lambat
+q_spread,True,q_level,0.6807081807081807,0.022168984585899363,-0.17583809069553966,Sifat flashy sungai (simpangan log debit)
+rain_sum_3,True,rain,0.8144560313090063,0.6802389856075909,0.600560234138681,Hujan kumulatif pembentuk limpasan kejadian
+rain_sum_7,True,rain_sum_3,0.860799117297625,0.7403315768348174,0.5716424984757188,Hujan kumulatif mingguan
+rain_sum_30,True,rain_sum_7,0.7704497194795019,0.7074448825407348,0.5147747287310639,Kebasahan musiman
+api,True,rain_sum_7,0.9297466387475682,0.7717793220239537,0.57709577140388,"Antecedent Precipitation Index (k=0,9): kondisi basah awal DAS"
+temp,True,rain,0.4839582449857823,-0.31531165495439467,-0.28987725097950445,Keadaan termal dan konveksi
+rh,True,rain,0.7889642481936601,0.5450647276338527,0.5660389028424355,Ketersediaan uap air untuk hujan
+pressure_anom,True,temp,0.16446806847507695,-0.006123911475179275,-0.04339140256751136,Anomali tekanan terhadap rata-rata 30 hari: gangguan sinoptik
+wind_speed,True,q_level,0.4454755317136967,-0.17921410204882893,-0.3065556382607935,Kekuatan aliran permukaan
+wind_u,True,doy_cos,0.4392676609809921,0.36729301275938475,0.3199949797949951,Komponen zonal: monsun barat/timur
+wind_v,True,doy_cos,0.4600474029907822,-0.24889643415376653,-0.22629811042080591,Komponen meridional
+et0,True,rh,0.8027696066270282,-0.4598060662845451,-0.4392396592540366,Kehilangan air ke atmosfer
+sm_top,True,api,0.6418744051221985,0.5532754398013113,0.44625706924823144,Kapasitas infiltrasi tersisa
+q_mean_7,True,q_z,0.9353390166693619,0.9027133841219056,0.4064223087156233,Aliran dasar mingguan
+q_std_7,True,q_spread,0.26661773152158275,-0.048105051616680244,0.05112105844311602,Variabilitas debit mingguan
+q_diff_1,True,rain_sum_3,0.3579886490212244,0.21082484260899262,0.1977814542761747,Arah hidrograf: naik atau resesi
+q_diff_3,True,q_diff_1,0.7101845698118621,0.2713007044163612,0.18002252136283348,Tren debit 3 hari

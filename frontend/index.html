@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HydroWatch Indonesia</title>
+<meta name="claude:search" content="HydroWatch Indonesia, dasbor pemantauan cuaca dan debit 34 sungai di Indonesia. Menampilkan peta, papan duga muka air, prediksi debit dan hujan dari model LSTM dan GRU, indikator potensi banjir, serta halaman eksperimen, tuning, dan evaluasi model.">
+<meta name="description" content="Pemantauan cuaca, prediksi curah hujan dan debit sungai, serta indikator potensi banjir untuk seluruh Indonesia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c3644'/%3E%3Cpath d='M10 5v22M10 8h9M10 13h6M10 18h9' stroke='%23fff' stroke-width='2.6'/%3E%3Cpath d='M5 25q5.5-4 11 0t11 0' stroke='%2346b6d6' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="css/app.css"></head>
+<body>
+<a class="skip" href="#main">Lewati ke isi</a>
+<header class="bar"><button id="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+<a class="brand" href="#ringkasan"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M10 3v24M10 6h9M10 11h6M10 16h9" stroke="#fff" stroke-width="2.6"/><path d="M3 26q6.5-4.5 13 0t13 0" stroke="#5cc4e0" stroke-width="3" fill="none"/></svg><span>HydroWatch <b>Indonesia</b></span></a>
+<form id="search" role="search"><input id="q" type="search" placeholder="Cari kota atau kabupaten di Indonesia" aria-label="Cari lokasi" autocomplete="off"><button>Cari</button><ul id="hits" hidden></ul></form></header>
+<nav id="nav" aria-label="Menu utama"></nav>
+<main id="main" tabindex="-1"><p class="loading">Memuat data…</p></main>
+<footer><a href="https://open-meteo.com/">Data cuaca dan debit oleh Open-Meteo.com</a> (CC BY 4.0), berdasarkan ERA5, ECMWF, dan GloFAS Copernicus. Bukan peringatan resmi.</footer>
+<script src="vendor/leaflet.js"></script><script src="vendor/plotly.min.js"></script><script type="module" src="js/app.js"></script>
+</body></html>

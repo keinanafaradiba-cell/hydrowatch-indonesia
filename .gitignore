@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+experiments/**/best_model.keras
+models/baselines/*Random_Forest*
+# Laporan memuat NRP, jadi tidak ikut ke repositori publik
+reports/

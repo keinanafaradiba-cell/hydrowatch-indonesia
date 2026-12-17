@@ -1,0 +1,13 @@
+# Pelatihan penuh (Python 3.13)
+-r requirements-web.txt
+tensorflow-cpu==2.22.0
+scikit-learn==1.10.0
+pyarrow==26.0.1
+matplotlib==3.11.2
+joblib==1.6.0
+# Opsional: API
+fastapi
+uvicorn
+python-docx==1.2.0
+pytest
+playwright

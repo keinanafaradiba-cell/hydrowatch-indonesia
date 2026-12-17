@@ -1,0 +1,70 @@
+{
+ "features": [
+  "q_z",
+  "rain",
+  "doy_sin",
+  "doy_cos",
+  "q_level",
+  "q_spread",
+  "rain_sum_3",
+  "rain_sum_7",
+  "rain_sum_30",
+  "api",
+  "temp",
+  "rh",
+  "pressure_anom",
+  "wind_speed",
+  "wind_u",
+  "wind_v",
+  "et0",
+  "sm_top",
+  "q_mean_7",
+  "q_std_7",
+  "q_diff_1",
+  "q_diff_3"
+ ],
+ "split": {
+  "train": [
+   "2012-08-31",
+   "2019-08-09"
+  ],
+  "validation": [
+   "2019-08-10",
+   "2021-08-02"
+  ],
+  "test": [
+   "2021-08-03",
+   "2022-07-31"
+  ]
+ },
+ "days": {
+  "train": 2535,
+  "validation": 724,
+  "test": 363
+ },
+ "calendar": [
+  {
+   "dataset": "Cuaca (ERA5-Seamless)",
+   "records": 102013,
+   "sites": 34,
+   "duplicates": 0,
+   "missing_dates": 0,
+   "start": "2012-08-01",
+   "end": "2022-07-31"
+  },
+  {
+   "dataset": "Debit (GloFAS v4)",
+   "records": 178500,
+   "sites": 34,
+   "duplicates": 0,
+   "missing_dates": 0,
+   "start": "2012-08-01",
+   "end": "2026-12-15"
+  }
+ ],
+ "retrieved": "2026-12-17T04:54:54.474Z",
+ "sha256": "f2d5ebfa4c27c16bf796913f46668c41ae16b88af5c9ed631c52de15e80dd2b2",
+ "n_sites": 34,
+ "n_train_sites": 27,
+ "missing_after": 285950
+}
